@@ -53,6 +53,7 @@ header {
 /* SMOOTH SCROLL */
 html {
   scroll-behavior: smooth;
+  overflow-y: scroll;
 }
 
 /* Navbar */
@@ -78,39 +79,136 @@ html {
   white-space: nowrap;
 }
 
-
-/* Container Search Bar */
-#search-box-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: auto;
-  box-sizing: border-box;
-  margin-right: 15px;
-
+.side-menu-toggle { 
+  position: relative; 
+  width: 44px; 
+  height: 44px; 
+  margin-right: 21px;
+  background: none; 
+  border: 0; 
+  color: var(--blue-default); 
+  cursor: pointer; 
 }
 
-/* Input Search */
+.side-menu-toggle span { 
+  position: absolute; 
+  left: 11px;
+  width: 22px; 
+  height: 2px;
+  background: currentColor; 
+  border-radius: 2px;
+  transition: transform .25s ease, top .25s ease, opacity .2s ease; 
+}
+
+.side-menu-toggle span:nth-child(1) { top: 15px; }
+.side-menu-toggle span:nth-child(2) { top: 21px; }
+.side-menu-toggle span:nth-child(3) { top: 27px; }
+
+/* Saat menu terbuka: jadi X */
+.side-menu-toggle.open span:nth-child(1) { 
+  top: 21px; 
+  transform: rotate(45deg); 
+}
+.side-menu-toggle.open span:nth-child(2) { 
+  opacity: 0; 
+}
+.side-menu-toggle.open span:nth-child(3) { 
+  top: 21px; 
+  transform: rotate(-45deg); 
+}
+
+.side-menu { 
+  position: fixed; 
+  top: 56px; 
+  right: 0; 
+  bottom: 0; 
+  width: min(240px, 60vw);
+  padding: 18px; 
+  overflow-y: auto; 
+  background: var(--background-transparent); 
+  border-left: 1px solid var(--blue-default); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  z-index: 25;
+  transform: translateX(100%); transition: transform .25s; 
+}
+.side-menu.open { 
+  transform: none; 
+}
+
+
+.side-menu-title { 
+  margin: 16px 0 8px; 
+  font-weight: 600; 
+  color: var(--white-default);
+}
+.genre-dropdown { 
+  margin-top: 20px; 
+  color:  var(--white-default);
+}
+.genre-dropdown summary { 
+  cursor: pointer; 
+  font-weight: 600; 
+}
+
+.genre-dropdown-list, .status-pick { 
+  display: flex; 
+  flex-wrap: wrap; 
+  gap: 6px; 
+  margin-top: 10px; 
+}
+.side-menu label { 
+  padding: 5px 10px; 
+  border: 1px solid var(--dark-grey); 
+  border-radius: 7px; 
+  font-size: 13px; 
+  color: var(--light-grey);
+  cursor: pointer; 
+  background: transparent;
+}
+
+.side-menu label:has(:checked) { 
+  background: var(--blue-default); 
+  border-color: var(--blue-default); 
+  color: var(--white-default); 
+  
+}
+.side-menu input[type="radio"], .side-menu input[type="checkbox"] { 
+  display: none; 
+}
+
+
+.side-menu-search { 
+  position: relative; 
+}
 #search-input {
-  width: 300px;
-  padding: 12px;
-  border-radius: 25px;
+  width: 100%;
+  box-sizing: border-box;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  padding-left: 30px;
   border: 1px solid var(--dark-grey);
-  background: var(--dark-grey);
-  color: var(--white-default);
-  font-size: 1rem;
+  border-radius: 5px;            
+  font-size: 16px;
   outline: none;
-  transition: all 0.3s ease;
+  box-shadow: none;
+  color: var(--light-grey);
+  background-color: var(--background);
 }
 
-/* Efek saat input diklik/fokus */
+
+
+/* Hilangkan border kuning saat diklik */
 #search-input:focus {
-  border-color: var(--blue-default);
-  box-shadow: 0 0 10px #3b82f64d;
+  outline: none;
+  box-shadow: none;
 }
 
-#search-input::placeholder {
+.side-menu-search svg {
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
   color: var(--white-default);
+  pointer-events: none;
 }
 
 /*Manga*/
@@ -172,7 +270,9 @@ html {
 .manga-card-content {
   padding: 9px 3px;
   display: flex;
-  flex: 1;
+  flex: none;
+height: 125px;
+box-sizing: border-box;
   flex-direction: column;
   justify-content: flex-start;
   text-align: left;
@@ -214,6 +314,10 @@ html {
   min-width: 0;
   margin-bottom: 5px;
   text-align: left;
+  display: -webkit-box;
+-webkit-line-clamp: 2;
+line-clamp: 2;
+-webkit-box-orient: vertical;
 }
 
 
@@ -724,13 +828,7 @@ html {
     font-size: 20px;
   }
 
-  #search-box-container {
-    margin-left: 5px;
-  }
-
-  #search-input {
-    width: 150px;
-  }
+  
 
   .manga-container {
     gap: 10px;
@@ -802,9 +900,7 @@ html {
 /* ===== TAMPILAN MOBILE ===== */
 @media (max-width: 768px) {
 
-  #search-input {
-    max-width: 200px;
-  }
+  
 
   .manga-container {
     padding-left: 15px;
@@ -868,10 +964,7 @@ html {
 
 /* ===== TAMPILAN HP KECIL ===== */
 @media (max-width: 480px) {
-  #search-input {
-    max-width: 100px;
-  }
-
+  
   .manga-container {
     grid-template-columns: repeat(auto-fill,
         minmax(130px));
