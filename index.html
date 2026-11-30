@@ -183,13 +183,30 @@ toggle.addEventListener("click", () => {
   });
 }
   window.addEventListener("pageshow", (e) => {
-  if (e.persisted) {
-    document.querySelectorAll(".manga-item-wrapper.clicked").forEach((el) =>
-      el.classList.remove("clicked")
-    );
+  document.querySelectorAll(".manga-item-wrapper.clicked").forEach((el) =>
+    el.classList.remove("clicked")
+  );
+
+  if (!e.persisted) return;
+
+  // Restart animasi R
+  const r = document.querySelector(".mr");
+
+  if (r) {
+    r.classList.remove("mr");
+    void r.getBoundingClientRect();
+    r.classList.add("mr");
+  }
+
+  // Restart animasi K pada waktu yang sama
+  const k = document.querySelector(".kb animate");
+
+  if (k) {
+    setTimeout(() => {
+      k.beginElement();
+    }, 4400);
   }
 });
-
 
     // --- Service Worker ---
     if ("serviceWorker" in navigator) {
