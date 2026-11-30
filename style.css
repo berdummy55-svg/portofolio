@@ -165,6 +165,7 @@ html {
   color: var(--light-grey);
   cursor: pointer; 
   background: transparent;
+  text-transform: capitalize;
 }
 
 .side-menu label:has(:checked) { 
