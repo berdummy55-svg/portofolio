@@ -29,7 +29,7 @@
 @keyframes tohl{from{stroke:var(--hl)}to{stroke:var(--accent)}}
 @keyframes mi{0%{opacity:0;transform:translate(-144px,0)}12%{opacity:1}100%{opacity:1;transform:none}}
 @keyframes md{0%{opacity:0;transform:translate(-125px,11px) rotate(90deg) scale(.55)}15%{opacity:1}100%{opacity:1;transform:none}}
-@keyframes mr{0%{opacity:0;transform:translate(-133px,0) scale(.75)}15%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes mr{0%{opacity:0;transform:translate(-133px,0) scale(.75)}1%{opacity:1}100%{opacity:1;transform:none}}
 @keyframes lidoff{99%{opacity:1}to{stroke-dashoffset:-1;opacity:0}}
 @keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
 @keyframes blink{0%,100%{transform:scaleY(1)}20%,60%{transform:scaleY(.1)}40%,80%{transform:scaleY(1)}}
