@@ -823,7 +823,7 @@ line-clamp: 2;
 /* ===== TAMPILAN TABLET / HP LEBAR ===== */
 @media (max-width: 900px) {
   .logo {
-    font-size: 20px;
+    font-size: 23px;
   }
 
   
