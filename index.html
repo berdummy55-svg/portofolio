@@ -189,22 +189,11 @@ toggle.addEventListener("click", () => {
 
   if (!e.persisted) return;
 
-  // Restart animasi R
-  const r = document.querySelector(".mr");
+  const logo = document.querySelector(".logo img");
 
-  if (r) {
-    r.classList.remove("mr");
-    void r.getBoundingClientRect();
-    r.classList.add("mr");
-  }
-
-  // Restart animasi K pada waktu yang sama
-  const k = document.querySelector(".kb animate");
-
-  if (k) {
-    setTimeout(() => {
-      k.beginElement();
-    }, 4400);
+  if (logo) {
+    const src = logo.src.split("?")[0];
+    logo.src = src + "?restart=" + Date.now();
   }
 });
 
