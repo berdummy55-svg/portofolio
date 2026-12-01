@@ -183,19 +183,13 @@ toggle.addEventListener("click", () => {
   });
 }
   window.addEventListener("pageshow", (e) => {
-  document.querySelectorAll(".manga-item-wrapper.clicked").forEach((el) =>
-    el.classList.remove("clicked")
-  );
-
-  if (!e.persisted) return;
-
-  const logo = document.querySelector(".logo img");
-
-  if (logo) {
-    const src = logo.src.split("?")[0];
-    logo.src = src + "?restart=" + Date.now();
+  if (e.persisted) {
+    document.querySelectorAll(".manga-item-wrapper.clicked").forEach((el) =>
+      el.classList.remove("clicked")
+    );
   }
 });
+
 
     // --- Service Worker ---
     if ("serviceWorker" in navigator) {
@@ -205,7 +199,7 @@ toggle.addEventListener("click", () => {
           .then((reg) => console.log("Service Worker terdaftar:", reg.scope))
           .catch((err) => console.log("SW gagal:", err));
       });
-    } 
+    }
   </script>
 </body>
 
