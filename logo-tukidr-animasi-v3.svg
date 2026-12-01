@@ -20,6 +20,23 @@
 .mi path{stroke:var(--hl);animation:tohl .5s ease 2.7s both}
 .md{animation:md .8s cubic-bezier(.2,.8,.2,1) 3.3s both}
 .mr{animation:mr .8s cubic-bezier(.2,.8,.2,1) 4.4s both}
+
+.kb{
+  animation:
+    draw .4s ease-out var(--d,0s) both,
+    kMorph .8s cubic-bezier(.2,.8,.2,1) 4.41s both;
+}
+
+@keyframes kMorph{
+  from{
+    d:path("M110 28 Q138 28 138 38 Q138 48 110 48");
+  }
+  to{
+    d:path("M136 35 Q131.5 38.25 127 41.5 Q122.5 44.75 118 48");
+  }
+}
+
+
 .lid{animation:draw .4s ease-out .5s both,lidoff .8s ease 3.3s forwards}
 .pup{transform-box:fill-box;transform-origin:center;animation:pop .2s ease-out .8s both,blink .6s ease 2.7s forwards,move .8s cubic-bezier(.2,.8,.2,1) 3.3s forwards,blink2 .5s ease 4.2s forwards}
 .kf{display:none}
@@ -51,9 +68,9 @@
 <path class="l tx dr " pathLength="1" d="M64 36 V50 Q64 66 78 66 Q92 66 92 50 V36" style="--d:0.2s"/>
 <path class="l tx dr lid" pathLength="1" d="M64 36 H92" style="--d:0.5s"/>
 <path class="l tx dr " pathLength="1" d="M110 14 V66" style="--d:0.6s"/>
-<path class="l tx dr kb" pathLength="1" d="M110 28 Q138 28 138 38 Q138 48 110 48" style="--d:.8s">
-<animate attributeName="d" begin="4.4s" dur=".8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .8 .2 1" values="M110 28 Q138 28 138 38 Q138 48 110 48;M136 35 Q131.5 38.25 127 41.5 Q122.5 44.75 118 48"/>
-</path>
+<path class="l tx dr kb" pathLength="1"
+      d="M110 28 Q138 28 138 38 Q138 48 110 48"
+      style="--d:.8s"/>
 <path class="l tx kf" d="M136 35 Q131.5 38.25 127 41.5 Q122.5 44.75 118 48"/>
 <path class="l tx dr " pathLength="1" d="M118 48 L138 66" style="--d:0.9s"/>
 <path class="l th" style="--d:2.8s;stroke:var(--hl)" d="M64 36 V50 Q64 66 78 66 Q92 66 92 50 V36"/>
