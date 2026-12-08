@@ -19,7 +19,7 @@
 
 </g>
 
-<g transform="translate(0 4.5)">
+<g transform="translate(0 2.7)">
   <path class="l ac" d="M166 14 V66"/><path class="l ac" d="M186 14 H196 Q220 14 220 40 Q220 66 196 66 H186 Z"/>
 <path class="l ac" d="M240 14 V66"/><path class="l ac" d="M240 14 H254 Q272 14 272 29 Q272 44 254 44 H240"/><path class="l ac" d="M256 44 L274 66"/>
 <circle cx="203" cy="40" r="5.5" fill="var(--pupil)"/>
