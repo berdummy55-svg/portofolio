@@ -84,7 +84,7 @@
 
 
 
-<g transform="translate(0 4.5)">
+<g transform="translate(0 2.7)">
 <circle class="pup" cx="84" cy="47" r="5.5" fill="var(--pupil)"/>
 <g class="mv mi"><path class="l ac" d="M166 14 V66"/></g>
 <g class="mv md"><path class="l ac" d="M186 14 H196 Q220 14 220 40 Q220 66 196 66 H186 Z"/></g>
