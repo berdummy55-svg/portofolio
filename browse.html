@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Browse - Manga Translation</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="logo">
+        <a href="index.html">
+        <img src="project1/manga1/logo-tukidr.svg" alt="TukIDR"></div>
+        </a>
+      <div class="side-menu" id="side-menu">
+        <a class="menu-link" href="index.html">Home</a>
+        <a class="menu-link" href="browse.html" aria-current="page">Browse</a>
+
+
+        
+      </div>
+
+      
+    </nav>
+  </header>
+
+  <main class="browse-layout">
+
+
+
+    <div class="filter-row">
+    <aside class="browse-filter" data-collapsed>
+  <h2>Filters <button class="filter-toggle" id="filter-toggle" aria-expanded="false" aria-label="Show filters"></button></h2>
+
+  <h3>Genre</h3>
+  <details class="genre-dropdown">
+    <summary>All Genres</summary>
+    <div class="genre-dropdown-list" id="genre-list"></div>
+  </details>
+
+  <h3>Status</h3>
+  <label><input type="radio" name="status" value="all" checked> All</label>
+  <label><input type="radio" name="status" value="ongoing"> Ongoing</label>
+  <label><input type="radio" name="status" value="completed"> Completed</label>
+  <label><input type="radio" name="status" value="hiatus"> Hiatus</label>
+
+  <h3>Sort By</h3>
+  <label><input type="radio" name="sort" value="popular" checked> Popular</label>
+  <label><input type="radio" name="sort" value="latest"> Latest</label>
+  <label><input type="radio" name="sort" value="az"> A-Z</label>
+  <label><input type="radio" name="sort" value="za"> Z-A</label>
+
+
+  <button class="filter-reset" id="reset-filter">Reset Filter</button>
+</aside>
+
+    <div class="search-expand">
+      <input type="search" id="browse-search" placeholder="Search..." aria-label="Search manga" tabindex="-1">
+      <button type="button" id="search-btn" aria-label="Search" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path>
+        </svg>
+      </button>
+    </div>
+    </div>
+
+    <div>
+      <p class="browse-count"></p>
+      <section class="manga-container" id="manga-list"></section>
+    </div>
+  </main>
+
+
+
+<nav class="bottom-nav">
+  <a href="index.html">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>
+    Home
+  </a>
+  <a href="browse.html" aria-current="page">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>
+    Browse
+  </a>
+</nav>
+
+
+
+  <script>
+    const BASE_URL = "https://pub-e8931c5705eb48b4b09534f5efbeacb9.r2.dev";
+    const container = document.getElementById("manga-list");
+    let allManga = [];
+
+    // ===== Disalin dari index.html, tidak berubah =====
+    function createMangaCard(id, manga) {
+      const genres = manga.genre || manga.genres || ["Unknown"];
+      const genreText = Array.isArray(genres) ? genres.join(" • ") : genres;
+      const status = (manga.status || "unknown").toLowerCase();
+
+      return `
+<a class="manga-item-wrapper"
+   data-genre="${[].concat(genres).join("|").toLowerCase()}"
+   data-status="${status}"
+   href="project1/manga1/manga.html?id=${id}">
+      <img src="${BASE_URL}/${id}/${manga.prefix}.png" alt="${manga.title || id}">
+      <div class="manga-card-content">
+        <div class="manga-item-title">${manga.title || id}</div>
+        <span class="manga-card-badge">${genreText}</span>
+        <span class="manga-card-status status-${status}">${status}</span>
+        <span class="manga-card-ch">Ch. ${getCh(manga)}</span>
+      </div>
+    </a>`;
+    }
+
+    function createSkeletonCard() {
+      return `
+    <div class="skeleton-card">
+      <div class="skeleton-img"></div>
+      <div class="skeleton-content">
+        <div class="skeleton-badge"></div>
+        <div class="skeleton-title"></div>
+        <div class="skeleton-status"></div>
+      </div>
+    </div>`;
+    }
+
+    function getSkeletonCount() {
+      const width = window.innerWidth;
+      if (width <= 768) return 4;
+      if (width <= 1024) return 8;
+      return 14;
+    }
+
+    function showSkeletons(count) {
+      container.innerHTML = Array.from({ length: count }, createSkeletonCard).join("");
+    }
+
+    const num = (x) => parseFloat(String(x).match(/\d+(\.\d+)?/g)?.pop());
+
+    function getCh(m) {
+      const c = m.latest || m.chapters;
+      const list = Array.isArray(c) ? c : c && typeof c === "object" ? Object.keys(c) : [c];
+      const nums = list.map(num).filter((n) => !isNaN(n));
+      return nums.length ? Math.max(...nums) : "?";
+    }
+
+    function buildGenres(data) {
+      const genres = new Set(Object.values(data).flatMap((m) => m.genre || m.genres || []));
+      document.getElementById("genre-list").innerHTML += [...genres].sort().map((g) =>
+        `<label><input type="checkbox" name="genre" value="${g.toLowerCase()}"> ${g}</label>`
+      ).join("");
+    }
+    // ===== Akhir bagian yang disalin =====
+
+    // Cara mengurutkan (sesuai pilihan Sort By)
+    const sorters = {
+      popular: (a, b) => (b[1].views || 0) - (a[1].views || 0),
+      latest: (a, b) => new Date(b[1].updated || 0) - new Date(a[1].updated || 0),
+      az: (a, b) => (a[1].title || a[0]).localeCompare(b[1].title || b[0]),
+      za: (a, b) => (b[1].title || b[0]).localeCompare(a[1].title || a[0]),
+    };
+
+    // Saring + urutkan + tampilkan
+    function render() {
+      const keyword = document.getElementById("browse-search").value.toLowerCase();
+      const genres = [...document.querySelectorAll('[name="genre"]:checked')].map((c) => c.value);
+      const status = document.querySelector('[name="status"]:checked').value;
+      const sort = document.querySelector('[name="sort"]:checked').value;
+
+      const list = allManga
+        .filter(([id, m]) => {
+          const mg = [].concat(m.genre || m.genres || []).map((g) => g.toLowerCase());
+          return (m.title || id).toLowerCase().includes(keyword)
+            && (genres.length === 0 || genres.some((g) => mg.includes(g)))
+            && (status === "all" || (m.status || "").toLowerCase() === status);
+        })
+        .sort(sorters[sort]);
+
+      container.innerHTML = list.length
+        ? list.map(([id, m]) => createMangaCard(id, m)).join("")
+        : `<p>No manga found.</p>`;
+      document.querySelector(".browse-count").textContent =
+        `Showing ${list.length} of ${allManga.length} manga`;
+    }
+
+    async function loadManga() {
+      showSkeletons(getSkeletonCount());
+      try {
+        const res = await fetch(`${BASE_URL}/manga.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+
+const views = await fetch(`${BASE_URL}/views.json?t=${Date.now()}`, { cache: "no-store" })
+  .then((r) => (r.ok ? r.json() : {}))
+  .catch(() => ({}));
+for (const id in data) data[id].views = views[id] || 0;
+
+        allManga = Object.entries(data);
+        buildGenres(data);
+
+
+const params = new URLSearchParams(location.search);
+if (params.get("q")) {
+  setSearch(true);
+  browseSearch.value = params.get("q");
+}
+const g = params.get("genre");
+if (g) {
+  const box = document.querySelector(`[name="genre"][value="${g.toLowerCase()}"]`);
+  if (box) box.checked = true;
+}
+
+
+
+
+
+        render();
+      } catch (err) {
+        container.innerHTML = `<p style="color:red;">Gagal memuat manga: ${err.message}</p>`;
+        console.error("Gagal load manga:", err);
+      }
+    }
+    loadManga();
+
+    // Search, status, genre, dan sort semuanya memicu event "input"
+    document.addEventListener("input", render);
+
+    // Reset: kembalikan semua pilihan ke awal
+    document.getElementById("reset-filter").addEventListener("click", () => {
+      document.querySelectorAll(".browse-filter input").forEach((i) => (i.checked = i.defaultChecked));
+      setSearch(false);
+      render();
+    });
+
+    // Tombol search di samping Filters
+const searchBox = document.querySelector(".search-expand");
+const searchBtn = document.getElementById("search-btn");
+const browseSearch = document.getElementById("browse-search");
+
+function setSearch(open, clear = !open) {
+  searchBox.classList.toggle("open", open);
+  searchBtn.setAttribute("aria-expanded", open);
+  browseSearch.tabIndex = open ? 0 : -1;
+  if (clear) browseSearch.value = "";
+}
+
+searchBtn.addEventListener("click", () => {
+  const open = !searchBox.classList.contains("open");
+  const hadText = browseSearch.value !== "";
+  setSearch(open);
+  if (open) browseSearch.focus();
+  else if (hadText) render();
+});
+
+// Klik di luar: kembali pendek, teks tetap disimpan
+document.addEventListener("pointerup", (e) => {
+  if (searchBox.contains(e.target)) return;
+  setSearch(false, false);
+  browseSearch.blur();
+});
+
+
+// Filter mobile: buka dan tutup dengan tombol V
+const filter = document.querySelector(".browse-filter");
+const filterToggle = document.getElementById("filter-toggle");
+filter.querySelector("h2").addEventListener("click", () => {     // sebelumnya filterToggle.addEventListener
+  const collapsed = filter.toggleAttribute("data-collapsed");
+  filterToggle.setAttribute("aria-expanded", !collapsed);
+  
+});
+
+
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+    }
+  </script>
+</body>
+
+</html>
