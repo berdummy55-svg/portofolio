@@ -29,21 +29,38 @@
         <div class="manga-genre-container">
           <span id="manga-detail-genre" class="manga-detail-genre"></span>
         </div>
+
+
+        
         <div class="manga-meta-container">
           <span id="manga-detail-status" class="manga-detail-status"></span>
           <span id="manga-detail-ch-count" class="manga-detail-ch-count"></span>
         </div>
+
+        <span id="manga-detail-updated" class="manga-detail-updated"></span>
+
+
         <div class="manga-synopsis">
           <p id="manga-synopsis" class="synopsis"></p>
         </div>
+
+        <div class="manga-actions">
+  <a id="start-reading" href="#">Start reading</a>
+  <a id="read-latest" href="#">Read latest</a>
+</div>
+
+
         <div class="manga-chapters">
           <h3>Chapter List</h3>
+          <div class="chapter-sort"></div>
           <ul id="chapter-list" class="chapter-list"></ul>
+          <div class="chapter-pagination"></div>
         </div>
       </div>
     </section>
 
     <script>
+      const WORKER_URL = "https://manga-upload.berdummy55.workers.dev";
       const BASE_URL = "https://pub-e8931c5705eb48b4b09534f5efbeacb9.r2.dev";
       const urlParams = new URLSearchParams(window.location.search);
       const mangaId = urlParams.get("id");
@@ -53,7 +70,12 @@
         window.location.href = "../../index.html";
       }
 
-      
+      function timeAgo(d) {
+  const m = Math.floor((Date.now() - new Date(d)) / 60000);
+  if (m < 60) return m + "m ago";
+  if (m < 1440) return Math.floor(m / 60) + "h ago";
+  return Math.floor(m / 1440) + "d ago";
+}
 
       async function loadMangaDetail() {
         try {
@@ -67,6 +89,14 @@
             alert(`Manga dengan ID "${mangaId}" tidak ditemukan!`);
             return;
           }
+
+
+// Hitung views, sekali per sesi untuk tiap manga
+if (!sessionStorage.getItem(`viewed_${mangaId}`)) {
+  sessionStorage.setItem(`viewed_${mangaId}`, "1");
+  fetch(`${WORKER_URL}/view?id=${mangaId}`, { method: "POST" }).catch(() => {});
+}
+
 
           // Update Cover
           const cover = document.getElementById("manga-cover");
@@ -99,8 +129,10 @@
 
           if (chCountEl) {
             const chapterCount = manga.chapters ? Object.keys(manga.chapters).length : 0;
-            chCountEl.textContent = `${chapterCount} Chapters`;
+            chCountEl.textContent = chapterCount;
           }
+          const updatedEl = document.getElementById("manga-detail-updated");
+          if (updatedEl) updatedEl.textContent = manga.updated ? timeAgo(manga.updated) : ""
 
           // Update Synopsis
           const synopsisEl = document.getElementById("manga-synopsis");
@@ -127,18 +159,59 @@
 
 const sortedChapters = Object.keys(manga.chapters).sort(sortChapters);
 
-            listContainer.innerHTML = sortedChapters
-              .map((ch) => {
-                const isRead = readChapters.includes(ch);
-                return `
-          <li class="${isRead ? "read" : ""}">
-            <a href="../reader.html?manga=${mangaId}&chapter=${ch}">
-              Chapter ${ch}
-            </a>
-          </li>
-        `;
-              })
-              .join("");
+            // Tombol di bawah cover
+const first = sortedChapters[0];
+const last = sortedChapters[sortedChapters.length - 1];
+document.getElementById("start-reading").href = `../reader.html?manga=${mangaId}&chapter=${first}`;
+const latestBtn = document.getElementById("read-latest");
+latestBtn.href = `../reader.html?manga=${mangaId}&chapter=${last}`;
+latestBtn.textContent = `Read latest (Ch. ${last})`;
+
+// Daftar chapter: 10 per halaman, bisa diurutkan
+const PER_PAGE = 10;
+let page = 1;
+let newestFirst = true;   // false = default oldest first
+const sortBox = document.querySelector(".chapter-sort");
+const pagination = document.querySelector(".chapter-pagination");
+
+function renderChapters() {
+  const list = newestFirst ? [...sortedChapters].reverse() : sortedChapters;
+  const pages = Math.ceil(list.length / PER_PAGE);
+  const shown = list.slice((page - 1) * PER_PAGE, page * PER_PAGE);
+
+  listContainer.innerHTML = shown
+    .map((ch) => {
+      const isRead = readChapters.includes(ch);
+      return `
+        <li class="${isRead ? "read" : ""}">
+          <a href="../reader.html?manga=${mangaId}&chapter=${ch}">Chapter ${ch}</a>
+        </li>`;
+    })
+    .join("");
+
+  sortBox.innerHTML = `
+    <button data-newest="true" aria-pressed="${newestFirst}">Newest first</button>
+    <button data-newest="false" aria-pressed="${!newestFirst}">Oldest first</button>`;
+
+  pagination.innerHTML = Array.from({ length: pages }, (_, i) =>
+    `<button data-page="${i + 1}" aria-pressed="${page === i + 1}">${i + 1}</button>`
+  ).join("");
+}
+
+sortBox.addEventListener("click", (e) => {
+  if (!e.target.dataset.newest) return;
+  newestFirst = e.target.dataset.newest === "true";
+  page = 1;                      // ganti urutan, kembali ke halaman 1
+  renderChapters();
+});
+
+pagination.addEventListener("click", (e) => {
+  if (!e.target.dataset.page) return;
+  page = Number(e.target.dataset.page);
+  renderChapters();
+});
+
+renderChapters();
           }
         } catch (err) {
           console.error("Gagal memuat detail manga:", err);
