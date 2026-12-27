@@ -1,6 +1,4 @@
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap');
-
-
 :root {
   --blue-default: #3b82f6;
   --white-default: #e2e8f0;
@@ -11,15 +9,14 @@
   --ongoing-status: #3b82f6;
   --hiatus-status: #fb923c;
   --complete-status: #3cfb83;
+  --old-status: #ef4444;
   --black-shadow: #00000080;
   --white-seq: #F1F5F9;
   --soft-gray: #94A3B8;
   --medium-blue: #26324D;
-
-
-
+  --latest-fade:
+ var(--background) 0%, color-mix(in srgb, var(--background) 97%, transparent) 10%, color-mix(in srgb, var(--background) 87%, transparent) 20%, color-mix(in srgb, var(--background) 74%, transparent) 30%, color-mix(in srgb, var(--background) 58%, transparent) 40%, color-mix(in srgb, var(--background) 42%, transparent) 50%, color-mix(in srgb, var(--background) 26%, transparent) 60%, color-mix(in srgb, var(--background) 13%, transparent) 70%, color-mix(in srgb, var(--background) 3%, transparent) 80%, transparent 90%;
 }
-
 
 * {
   margin: 0;
@@ -33,29 +30,22 @@ body {
   background: var(--background);
   color: var(--white-default);
   overflow-x: hidden;
-  max-width: 100%;
   transition: opacity 0.9s ease;
 }
 
-body.fade-out {
-  opacity: 0;
-}
+body.fade-out { opacity: 0; }
 
 header {
   position: fixed;
   top: 0;
   width: 100%;
   background: var(--background);
-
   border-bottom: 1px solid var(--soft-gray);
   z-index: 1000;
 }
 
 /* SMOOTH SCROLL */
-html {
-  scroll-behavior: smooth;
-  overflow-y: scroll;
-}
+html { scroll-behavior: smooth; overflow-y: scroll; }
 
 /* Navbar */
 .navbar {
@@ -64,10 +54,8 @@ html {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-top: 15px;
-  padding-bottom: 15px;
+  padding: 15px 0;
   min-height: 77.2px;
-
 }
 
 .logo {
@@ -79,117 +67,111 @@ html {
   white-space: nowrap;
   color: var(--blue-default);
 }
+
 .logo img { height: 35px; width: auto; display: block; }
 
-.side-menu-toggle { 
-  position: relative; 
-  width: 44px; 
-  height: 44px; 
+.side-menu-toggle {
+  position: relative;
+  width: 44px;
+  height: 44px;
   margin-right: 21px;
-  background: none; 
-  border: 0; 
-  color: var(--white-seq); 
-  cursor: pointer; 
+  background: none;
+  border: 0;
+  color: var(--white-seq);
+  cursor: pointer;
 }
 
-.side-menu-toggle span { 
-  position: absolute; 
+.side-menu-toggle span {
+  position: absolute;
   left: 11px;
-  width: 22px; 
+  width: 22px;
   height: 2px;
-  background: currentColor; 
+  background: currentColor;
   border-radius: 2px;
-  transition: transform .25s ease, top .25s ease, opacity .2s ease; 
+  transition: transform .25s ease, top .25s ease, opacity .2s ease;
 }
 
 .side-menu-toggle span:nth-child(1) { top: 15px; }
+
 .side-menu-toggle span:nth-child(2) { top: 21px; }
+
 .side-menu-toggle span:nth-child(3) { top: 27px; }
 
 /* Saat menu terbuka: jadi X */
-.side-menu-toggle.open span:nth-child(1) { 
-  top: 21px; 
-  transform: rotate(45deg); 
-}
-.side-menu-toggle.open span:nth-child(2) { 
-  opacity: 0; 
-}
-.side-menu-toggle.open span:nth-child(3) { 
-  top: 21px; 
-  transform: rotate(-45deg); 
-}
+.side-menu-toggle.open span:nth-child(1) { top: 21px; transform: rotate(45deg); }
 
-.side-menu { 
-  position: fixed; 
-  top: 56px; 
-  right: 0; 
-  bottom: 0; 
+.side-menu-toggle.open span:nth-child(2) { opacity: 0; }
+
+.side-menu-toggle.open span:nth-child(3) { top: 21px; transform: rotate(-45deg); }
+
+.side-menu {
+  position: fixed;
+  top: 56px;
+  right: 0;
+  bottom: 0;
   width: min(240px, 60vw);
-  padding: 18px; 
-  overflow-y: auto; 
-  background: var(--background-transparent); 
-  border-left: 1px solid var(--medium-blue);-webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  padding: 18px;
+  overflow-y: auto;
+  background: var(--background-transparent);
+  border-left: 1px solid var(--medium-blue);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   z-index: 25;
-  transform: translateX(100%); transition: transform .25s; 
-}
-.side-menu.open { 
-  transform: none; 
+  transform: translateX(100%);
+  transition: transform .25s;
 }
 
+.side-menu.open { transform: none; }
 
-.side-menu-title { 
-  margin: 16px 0 8px; 
-  font-weight: 600; 
+.menu-link[aria-current="page"] { color: var(--blue-default); }
+
+.menu-link {
+  display: block;
+  padding: 12px 0;
   color: var(--white-default);
-}
-.genre-dropdown { 
-  margin-top: 20px; 
-  color:  var(--white-default);
-}
-.genre-dropdown summary { 
-  cursor: pointer; 
-  font-weight: 600; 
+  font-weight: 600;
+  text-decoration: none;
 }
 
-.genre-dropdown-list, .status-pick { 
-  display: flex; 
-  flex-wrap: wrap; 
-  gap: 6px; 
-  margin-top: 10px; 
+.genre-dropdown { margin: 0; border-bottom: 1px solid var(--medium-blue); color: var(--white-default); }
+
+.genre-dropdown summary { padding: 12px 0; cursor: pointer; font-weight: 600; }
+
+.genre-dropdown-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
 }
-.side-menu label { 
-  padding: 5px 10px; 
-  border: 1px solid var(--dark-grey); 
-  border-radius: 7px; 
-  font-size: 13px; 
+
+.side-menu label {
+  padding: 5px 10px;
+  border: 1px solid var(--dark-grey);
+  border-radius: 7px;
+  font-size: 13px;
   color: var(--light-grey);
-  cursor: pointer; 
+  cursor: pointer;
   background: transparent;
   text-transform: capitalize;
 }
 
-.side-menu label:has(:checked) { 
-  background: var(--blue-default); 
-  border-color: var(--blue-default); 
-  color: var(--white-default); 
-  
-}
-.side-menu input[type="radio"], .side-menu input[type="checkbox"] { 
-  display: none; 
+.side-menu label:has(:checked) {
+  background: var(--blue-default);
+  border-color: var(--blue-default);
+  color: var(--white-default);
 }
 
+.side-menu input[type="radio"], .side-menu input[type="checkbox"] { display: none; }
 
-.side-menu-search { 
-  position: relative; 
-}
+.side-menu-search { position: relative; }
+
 #search-input {
   width: 100%;
-  box-sizing: border-box;
   padding-top: 10px;
   padding-bottom: 10px;
   padding-left: 30px;
   border: 1px solid var(--medium-blue);
-  border-radius: 5px;            
+  border-radius: 5px;
   font-size: 16px;
   outline: none;
   box-shadow: none;
@@ -197,14 +179,8 @@ html {
   background-color: var(--background);
 }
 
-
-
 /* Hilangkan border kuning saat diklik */
-#search-input:focus {
-  outline: none;
-  box-shadow: none;
-  border-color: var(--soft-gray);
-}
+#search-input:focus { border-color: var(--soft-gray); }
 
 .side-menu-search svg {
   position: absolute;
@@ -215,18 +191,640 @@ html {
   pointer-events: none;
 }
 
+
+.bottom-nav { display: none; }  /* hanya tampil di HP */
+
+
+.landing-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);  /* banner 2/3, Top 3 1/3 */
+  grid-template-areas: "banner top" "continue continue" "popular popular";
+  gap: 15px;
+  margin: 110px 25px 40px;
+}
+
+.latest-banner {
+  --latest-height: 370px;  /* tinggi banner, ubah di sini */
+  grid-area: banner;
+  position: relative;
+  height: var(--latest-height);
+}
+
+/* Banner: satu manga per slide, bisa digeser */
+.latest-release {
+  height: 100%;
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: 8px;
+}
+
+.latest-release::-webkit-scrollbar { display: none; }
+
+/* Panel Continue: judul + kartu 2 kolom */
+.continue-reading {
+  grid-area: continue;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.continue-reading h2, .popular-week h2, .top-manga h2 {
+  grid-column: 1 / -1;
+  font-size: 1.4rem;
+  color: var(--white-seq);
+}
+
+.continue-reading > p {  /* tulisan kalau belum ada riwayat */
+  grid-column: 1 / -1;
+  font-size: 0.9rem;
+  color: var(--soft-gray);
+}
+
+/* Panel Top 3 */
+.top-manga {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  grid-area: top;
+  margin-top: 15px;
+}
+
+.top-manga h2, .popular-week h2 { display: flex; justify-content: space-between; align-items: center; }
+
+.popular-week h2 a {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--blue-default);
+  text-decoration: none;
+}
+
+/* ===== Popular This Week ===== */
+.popular-week {
+  --popular-height: 300px;
+  grid-area: popular;
+  position: relative;
+  margin-top: 15px;
+}
+
+.popular-week h2 { margin-bottom: 10px; }
+
+.popular-list {
+  display: flex;
+  gap: 15px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.popular-list::-webkit-scrollbar { display: none; }
+
+.popular-manga {
+  position: relative;
+  flex: 0 0 calc((100% - 60px) / 5);  /* 5 kartu terlihat */
+  height: var(--popular-height);  /* tinggi kartu, ubah di sini */
+  overflow: hidden;
+  border: 1px solid var(--medium-blue);
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+  scroll-snap-align: start;
+}
+
+.popular-manga img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.popular-manga::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, var(--latest-fade));
+  pointer-events: none;
+}
+
+.popular-manga b { z-index: 1; }
+
+.popular-manga div {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+}
+
+/* Panah kiri dan kanan */
+.popular-arrow {
+  position: absolute;
+  bottom: calc(var(--popular-height) / 2);
+  transform: translateY(50%);
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  background: var(--background-transparent);
+  border: 1px solid var(--medium-blue);
+  border-radius: 50%;
+  color: var(--white-seq);
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.popular-arrow[data-dir="-1"] { left: 10px; }
+
+.popular-arrow[data-dir="1"] { right: 10px; }
+
+.popular-arrow:disabled { opacity: 0; pointer-events: none; }
+
+/* Satu baris manga: cover | judul + views | tombol panah */
+.top-manga-item, .continue-manga {
+  --top-cover: 70px;  /* lebar cover, ubah di sini */
+  position: relative;
+  flex: 1;
+  min-height: 96px;  /* tinggi minimal baris, cover ikut setinggi ini */
+  display: flex;
+  flex-direction: column;
+  padding: 8px 12px 8px calc(var(--top-cover) + 12px);  /* sisakan ruang untuk cover di kiri */
+  overflow: hidden;  /* cover mengikuti sudut card yang membulat */
+  background: var(--background);
+  border: 1px solid var(--medium-blue);
+  border-radius: 5px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.top-manga-item img, .continue-manga img {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--top-cover);
+  height: 100%;  /* setinggi card */
+  object-fit: cover;
+  object-position: top;
+}
+
+.top-manga-item div { min-width: 0; }
+
+.top-manga-item strong, .continue-manga strong, .popular-manga strong {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 0.95rem;
+  color: var(--white-seq);
+}
+
+.top-manga-item span, .continue-manga span { font-size: 0.8rem; color: var(--soft-gray); }
+
+/* Label peringkat di pojok kiri atas cover (emas, perak, perunggu) */
+.top-manga-item b, .popular-manga b {
+  position: absolute;
+  top: 0;
+  left: 0;
+  min-width: 22px;
+  padding: 2px 6px;
+  border-radius: 0 0 6px 0;
+  background: var(--blue-default);
+  color: var(--background);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.top-manga-item:nth-of-type(1) b, .popular-manga:nth-of-type(1) b { background: #f5b301; }
+
+.top-manga-item:nth-of-type(2) b, .popular-manga:nth-of-type(2) b { background: #aab4c2; }
+
+.top-manga-item:nth-of-type(3) b, .popular-manga:nth-of-type(3) b { background: #cd7f32; }
+
+
+
+
+
+
+@media (hover: hover) and (pointer: fine) {
+  .top-manga-item:hover, .continue-manga:hover, .popular-manga:hover { border-color: var(--blue-default); }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .top-manga-item:active, .continue-manga:active, .popular-manga:active { border-color: var(--blue-default); }
+}
+
+.continue-manga { gap: 4px; }
+
+/* Genre dan status pada kartu Continue & Popular */
+.mini-genre {
+  margin-top: 5px;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.8rem;
+  color: var(--soft-gray);
+  text-transform: capitalize;
+  font-weight: 600;
+}
+
+/* Kartu: cover jadi background */
+.latest-manga {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.latest-manga::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 140%;
+  background: linear-gradient(0deg, var(--latest-fade));
+  pointer-events: none;
+}
+
+.latest-manga img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* Teks di bawah, di bawah gradasi gelap */
+.latest-info {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 14px 14px 34px;  /* ruang bawah untuk titik indikator */
+  z-index: 1;
+}
+
+/* judul di new update */
+.latest-info strong {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  color: var(--white-seq);
+}
+
+.latest-info p {
+  margin-top: 5px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--white-seq);
+}
+
+.latest-info span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  margin-left: 8px;
+  font-weight: 400;
+  color: var(--white-seq);
+}
+
+.latest-info span::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--old-status);
+  align-self: center;
+}
+
+
+.latest-info span[data-age="new"]::before { background: var(--complete-status); }
+.latest-info span[data-age="mid"]::before { background: var(--hiatus-status); }
+
+
+.latest-info span:empty { display: none; }
+
+/* Tulisan "Latest update" di kiri atas cover */
+.latest-label {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  background: var(--blue-default);
+  color: var(--white-seq);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  z-index: 1;
+}
+
+.latest-info .latest-synopsis {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--light-grey);
+}
+
+.latest-info .latest-synopsis:empty { display: none; }
+
+.latest-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  margin-top: 4px;
+  padding: 0 22px;
+  background: var(--blue-default);
+  border: 1px solid var(--blue-default);
+  border-radius: 8px;
+  color: var(--white-seq);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .latest-button:hover { background: transparent; color: var(--blue-default); }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .latest-button:active { background: transparent; color: var(--blue-default); }
+}
+
+/* Titik indikator */
+.latest-dots {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  z-index: 2;
+  display: flex;
+  gap: 6px;
+}
+
+.latest-dots button {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--soft-gray);
+  opacity: 0.5;
+  cursor: pointer;
+}
+
+.latest-dots button::before {  /* area sentuh lebih besar dari titiknya */
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+
+.latest-dots button[aria-current] {
+  width: 22px;
+  border-radius: 4px;
+  background: var(--blue-default);
+  opacity: 1;
+}
+
+/* ===== Halaman Browse ===== */
+.browse-layout {
+  display: grid;
+  grid-template-columns: 294px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  margin: 110px 25px 0;
+}
+
+.browse-layout .manga-container { padding: 0; margin: 0; }
+
+.browse-count { margin-bottom: 15px; font-size: 0.9rem; color: var(--soft-gray); }
+
+/* Panel filter kiri */
+.filter-toggle { display: none; }
+
+
+
+
+/* Panel Filters berbentuk L + tombol search */
+.filter-row { position: relative; --sw: 46px; }  /* --sw = lebar search */
+.filter-row:has(.search-expand.open) { --sw: 170px; }
+
+.browse-filter { position: relative; isolation: isolate; padding: 0 8px 8px; }
+
+.browse-filter::before {  /* badan panel */
+  content: "";
+  position: absolute;
+  inset: 54px 0 0;
+  z-index: -1;
+  background: var(--dark-grey);
+  border: 1px solid var(--medium-blue);
+  border-top: 0;
+  border-radius: 0 0 8px 8px;
+}
+
+.browse-filter h2 {  /* kepala panel */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 54px;
+  margin: 0 var(--sw) 0 -8px;
+  padding: 0 12px;
+  font-size: 1.1rem;
+  color: var(--white-seq);
+  background: var(--dark-grey);
+  border: 1px solid var(--medium-blue);
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  transition: margin-right 0.3s ease;
+}
+
+.search-expand {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  width: var(--sw);
+  height: 46px;
+  overflow: hidden;
+  background: var(--dark-grey);
+  border: 1px solid var(--medium-blue);
+  border-radius: 8px;
+  transition: width 0.3s ease;
+}
+
+.search-expand.open { border-color: var(--blue-default); }
+
+.search-expand input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--white-default);
+  font-size: 16px;
+}
+
+.search-expand.open input { padding-left: 10px; }
+
+.search-expand button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  border: 0;
+  background: none;
+  color: var(--white-default);
+  cursor: pointer;
+}
+
+
+
+
+.browse-filter h3 { margin: 16px 0 6px; font-size: 0.95rem; color: var(--white-seq); }
+
+.browse-filter label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  font-size: 0.9rem;
+  color: var(--white-default);
+  cursor: pointer;
+}
+
+.browse-filter input[type="radio"] {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--white-seq);
+  border-radius: 50%;
+}
+
+.browse-filter input[type="radio"]:checked {
+  border-color: var(--blue-default);
+  background: radial-gradient(var(--blue-default) 45%, transparent 50%);
+}
+
+/* Genre: kotak seperti select, daftar chip tampil di bawahnya */
+.browse-filter .genre-dropdown {
+  position: static;
+  background: var(--background);
+  border: 1px solid var(--medium-blue);
+  border-radius: 8px;
+}
+
+.browse-filter .genre-dropdown summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+}
+
+.browse-filter summary::-webkit-details-marker { display: none; }
+
+.browse-filter .genre-dropdown summary::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  margin-right: 4px;
+  border-right: 2.5px solid var(--white-default);
+  border-bottom: 2.5px solid var(--white-default);
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.2s;
+}
+
+.browse-filter .genre-dropdown[open] summary::after { transform: translateY(2px) rotate(225deg); }
+
+.browse-filter .genre-dropdown-list {
+  position: static;
+  width: auto;
+  margin-top: 0;
+  padding: 0 12px 12px;
+  background: none;
+  border: 0;
+}
+
+.browse-filter .genre-dropdown-list label {
+  padding: 5px 10px;
+  border: 1px solid var(--medium-blue);
+  border-radius: 7px;
+  font-size: 13px;
+  text-transform: capitalize;
+}
+
+.browse-filter .genre-dropdown-list label:has(:checked) {
+  background: var(--blue-default);
+  border-color: var(--blue-default);
+}
+
+.browse-filter .genre-dropdown-list input { display: none; }
+
+.filter-reset {
+  width: 100%;
+  min-height: 40px;
+  margin-top: 20px;
+  background: var(--blue-default);
+  border: 1px solid var(--blue-default);
+  border-radius: 8px;
+  color: var(--white-seq);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#browse-head {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 25px;
+  margin-left: 15px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--white-seq);
+  text-transform: capitalize;
+}
+
 /*Manga*/
 .manga-container {
-  padding-top: 95px;
-  padding-left: 25px;
-  padding-right: 25px;
+  padding: 0 25px;
   display: grid;
   max-width: 100%;
-  grid-template-columns: repeat(auto-fill,
-      minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
   gap: 20px;
   margin: 20px auto;
   justify-items: center;
+  scroll-margin-top: 100px;
 }
 
 /* Wrapper */
@@ -248,26 +846,17 @@ html {
   max-width: 200px;
 }
 
-
 @media (hover: hover) and (pointer: fine) {
-  .manga-item-wrapper:hover {
-    transform: translateY(-5px);
-    border-color: var(--blue-default);
-  }
+  .manga-item-wrapper:hover { transform: translateY(-5px); border-color: var(--blue-default); }
 }
 
-.manga-item-wrapper.clicked {
-  transform: translateY(-5px);
-  border-color: var(--blue-default);
-}
+.manga-item-wrapper.clicked { transform: translateY(-5px); border-color: var(--blue-default); }
 
 .manga-item-wrapper img {
   display: block;
   width: 100%;
   aspect-ratio: 3 / 4;
   object-fit: cover;
-  padding: 0;
-  box-sizing: border-box;
   border-radius: 8px 8px 0 0;
 }
 
@@ -275,14 +864,14 @@ html {
   padding: 9px 3px;
   display: flex;
   flex: none;
-height: 125px;
-box-sizing: border-box;
+  height: 125px;
+  box-sizing: border-box;
   flex-direction: column;
   justify-content: flex-start;
   text-align: left;
   overflow: hidden;
+  position: relative;
 }
-
 
 /* Judul Manga - font lebih besar & lebih menarik */
 .manga-item-title {
@@ -298,7 +887,6 @@ box-sizing: border-box;
   -webkit-line-clamp: 2;
   line-clamp: 2;
   -webkit-box-orient: vertical;
-  box-orient: vertical;
   overflow: hidden;
   word-break: break-word;
 }
@@ -319,11 +907,19 @@ box-sizing: border-box;
   margin-bottom: 5px;
   text-align: left;
   display: -webkit-box;
--webkit-line-clamp: 2;
-line-clamp: 2;
--webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
 }
 
+.manga-card-ch {
+  position: absolute;
+  right: 6px;
+  bottom: 9px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--soft-gray);
+}
 
 /* Base style untuk semua status tag */
 .manga-card-status {
@@ -337,7 +933,6 @@ line-clamp: 2;
   animation: blink-status 1s infinite alternate;
   margin-top: auto;
   margin-left: 2px;
-
 }
 
 .manga-card-status::before {
@@ -351,27 +946,16 @@ line-clamp: 2;
 }
 
 @keyframes blink-status {
-  0% {
-    opacity: 0.25;
-  }
+  0% { opacity: 0.25; }
 
-  100% {
-    opacity: 1;
-
-  }
+  100% { opacity: 1; }
 }
 
-.status-ongoing {
-  color: var(--ongoing-status);
-}
+.status-ongoing { color: var(--ongoing-status); }
 
-.status-completed {
-  color: var(--complete-status);
-}
+.status-completed { color: var(--complete-status); }
 
-.status-hiatus {
-  color: var(--hiatus-status);
-}
+.status-hiatus { color: var(--hiatus-status); }
 
 .skeleton-card {
   width: 100%;
@@ -379,24 +963,17 @@ line-clamp: 2;
   flex-direction: column;
   border-radius: 12px;
   overflow: hidden;
-  border: 2px solid var(--biru-gelap);
+  border: 2px solid var(--dark-grey);
 }
 
-.skeleton-img,
-.skeleton-badge,
-.skeleton-title,
-.skeleton-status {
+.skeleton-img, .skeleton-badge, .skeleton-title, .skeleton-status {
   background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%);
   background-size: 200% 100%;
   animation: skeleton-shimmer 1.5s infinite;
   border-radius: 4px;
 }
 
-.skeleton-img {
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  border-radius: 0;
-}
+.skeleton-img { width: 100%; aspect-ratio: 3 / 4; border-radius: 0; }
 
 .skeleton-content {
   padding: 12px 4px;
@@ -405,31 +982,17 @@ line-clamp: 2;
   gap: 8px;
 }
 
-.skeleton-badge {
-  width: 60%;
-  height: 14px;
-}
+.skeleton-badge { width: 60%; height: 14px; }
 
-.skeleton-title {
-  width: 85%;
-  height: 18px;
-}
+.skeleton-title { width: 85%; height: 18px; }
 
-.skeleton-status {
-  width: 40%;
-  height: 12px;
-}
+.skeleton-status { width: 40%; height: 12px; }
 
 @keyframes skeleton-shimmer {
-  0% {
-    background-position: 200% 0;
-  }
+  0% { background-position: 200% 0; }
 
-  100% {
-    background-position: -200% 0;
-  }
+  100% { background-position: -200% 0; }
 }
-
 
 /* ===== MANGA DETAIL PAGE ===== */
 .manga-detail-container {
@@ -448,21 +1011,17 @@ line-clamp: 2;
   margin-top: 15px;
   display: grid;
   column-gap: 40px;
-  row-gap: 20px;
-  background: #141d2c;
+  row-gap: 8px;
+  --cover-width: 250px;
+  --label-width: 90px;
+  background: var(--dark-grey);
   border-radius: 10px;
   padding: 30px;
-  padding-top: 30px;
   max-width: 1300px;
   width: 100%;
-  grid-template-columns: 250px 1fr;
-  grid-template-rows: max-content max-content max-content 1fr auto;
-  grid-template-areas:
-    "cover title"
-    "cover genre"
-    "cover meta"
-    "cover synopsis"
-    "chapters chapters";
+  grid-template-columns: var(--cover-width) 1fr;
+  grid-template-rows: repeat(5, max-content) 1fr auto auto;
+  grid-template-areas: "cover title" "cover genre" "cover status" "cover totalch" "cover updated" "cover synopsis" "cover actions" "chapters chapters";
   overflow: hidden;
 }
 
@@ -484,17 +1043,14 @@ line-clamp: 2;
   transition: transform 0.5s ease;
 }
 
-.manga-cover img:hover {
-  transform: scale(1.02);
-}
+.manga-cover img:hover { transform: scale(1.02); }
 
 .manga-title {
   grid-area: title;
   display: flex;
   align-items: center;
-  /* Tengah vertikal di area title */
-  justify-content: center;
-  text-align: center;
+  justify-content: flex-start;
+  text-align: left;
   width: 100%;
 }
 
@@ -512,139 +1068,205 @@ line-clamp: 2;
 .manga-genre-container {
   grid-area: genre;
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   width: 100%;
 }
 
 .manga-detail-genre {
-  font-size: 0.75rem;
   color: var(--light-grey);
   font-weight: 700;
   letter-spacing: 1px;
   text-transform: uppercase;
-  text-align: center;
+  text-align: left;
 }
 
-.manga-meta-container {
-  grid-area: meta;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-}
-
-
+.manga-meta-container { display: contents; }
 
 .manga-detail-status {
-  font-size: 0.8rem;
   text-transform: uppercase;
   font-weight: 600;
-  text-align: center;
+  text-align: left;
   letter-spacing: 1px;
   display: flex;
   align-items: center;
-  gap: 6px;
+  grid-area: status;
 }
 
-.manga-detail-status::before {
-  content: "";
-  display: block;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background-color: currentColor;
-  box-shadow: 0 0 8px currentColor;
-}
+.manga-detail-ch-count { color: var(--light-grey); text-align: left; grid-area: totalch; }
 
-.manga-detail-ch-count {
-  color: var(--light-grey);
-  font-size: 0.9rem;
-  text-align: center;
-}
-
+.manga-detail-updated { grid-area: updated; color: var(--light-grey); }
 
 .manga-synopsis {
   grid-area: synopsis;
   color: var(--white-default);
   font-size: 1rem;
   line-height: 1.6;
-  text-align: justify;
+  text-align: left;
   word-break: break-word;
   overflow-wrap: break-word;
+  align-self: start;
+  margin-top: 12px;
+}
+
+.manga-detail-genre, .manga-detail-ch-count, .manga-detail-updated { display: flex; }
+
+.manga-detail-genre { align-items: baseline; }
+
+.manga-detail-genre, .manga-detail-status, .manga-detail-ch-count, .manga-detail-updated {
+  font-size: 0.8rem;
+}
+
+.manga-detail-genre::before { content: "Genre"; }
+
+.manga-detail-ch-count::before { content: "Chapters"; }
+
+.manga-detail-updated::before { content: "Updated"; }
+
+.manga-detail-status::after { content: "Status"; order: -2; }
+  /* order: supaya tulisan tampil paling kiri */
+
+/* Gaya yang sama untuk keempat tulisan placeholder */
+.manga-detail-genre::before, .manga-detail-status::after, .manga-detail-ch-count::before, .manga-detail-updated::before {
+  flex: none;
+  width: var(--label-width);
+  color: var(--soft-gray);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.85rem;
+}
+
+.manga-detail-genre::before, .manga-detail-status::after { font-size: 0.93rem; }
+
+.manga-actions {
+  grid-area: actions;
+  align-self: end;  /* menempel di batas bawah cover, bukan di tengah */
+  justify-self: start;  /* rata kiri */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;  /* tombol berjajar kiri-kanan */
+}
+
+.manga-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--medium-blue);
+  border-radius: 5px;
+  color: var(--white-seq);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  background: transparent;
+}
+
+.manga-actions a:first-child { background: var(--blue-default); border-color: var(--blue-default); }
+
+/* 1. Desktop dengan mouse: efek hover */
+@media (hover: hover) and (pointer: fine) {
+  .manga-actions a:hover { border-color: var(--blue-default); background: transparent; }
+
+  .manga-actions a:first-child:hover { background: transparent; color: var(--blue-default); }
+}
+
+/* 2. Mobile sentuh: efek saat tombol ditekan (isinya sama) */
+@media (hover: none) and (pointer: coarse) {
+  .manga-actions a:active { border-color: var(--blue-default); background: transparent; }
+
+  .manga-actions a:first-child:active { background: transparent; color: var(--blue-default); }
 }
 
 /* Area Chapter */
 .manga-chapters {
   grid-area: chapters;
+  display: grid;
+  grid-template-columns: 1fr auto;  /* judul kiri, tombol urutan kanan */
+  align-items: stretch;
+  margin-top: 20px;
+  background: var(--background);
+  border: 1px solid var(--medium-blue);
+  border-radius: 8px;
+  overflow: hidden;
   color: var(--white-default);
-  display: flex;
-  align-items: center;
-  /* Judul dan list sejajar atas */
-  flex-direction: column;
-  gap: 20px;
 }
 
 .manga-chapters h3 {
-  color: var(--blue-default);
-  font-size: 1.3rem;
+  padding-left: 15px;
+  padding-top: 15px;
+  padding-bottom: 13px;
+  color: var(--white-default);
+  font-size: 1.2rem;
   font-weight: 600;
-  margin-bottom: 15px;
-  margin-top: 0;
-  text-align: center;
-  width: 100%;
-  letter-spacing: 1px;
+  display: flex;
+  line-height: 1;
+  align-items: center;
+}
+
+.chapter-sort {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 15px;
+  padding-top: 15px;
+  padding-right: 15px;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.chapter-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 15px;
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--medium-blue);
+}
+
+.chapter-sort button, .chapter-pagination button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 16px;
+  color: var(--white-default);
+  border: 1px solid var(--medium-blue);
+  background: var(--background);
+  border-radius: 5px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chapter-sort button[aria-pressed="true"], .chapter-pagination button[aria-pressed="true"] {
+  background: var(--blue-default);
+  border-color: var(--blue-default);
 }
 
 .chapter-list {
+  grid-column: 1 / -1;
+  display: block;
   list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  /* Tombol akan turun ke baris baru jika penuh */
-  gap: 10px;
-  justify-content: center;
   width: 100%;
-}
-
-.chapter-list li {
-  flex: 1;
-  background: #3b82f626;
-  border-radius: 40px;
-  transition: all 0.1s ease;
+  border-top: 1px solid var(--medium-blue);
 }
 
 .chapter-list li a {
-  display: block;
-  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 16px;
   color: var(--white-default);
   text-decoration: none;
-  font-weight: 500;
   font-size: 0.9rem;
-  text-align: center;
-  white-space: nowrap;
+  font-weight: 500;
   letter-spacing: 1px;
 }
 
-.chapter-list li:hover {
-  background: #2563eb;
-  transform: translateY(-3px);
-}
-
 /* ===== CHAPTER SUDAH DIBACA ===== */
-.chapter-list li.read {
-  background: #3b82f60d;
-  opacity: 0.6;
-}
+.chapter-list li.read { background: #3b82f60d; opacity: 0.6; }
 
-.chapter-list li.read a {
-  color: var(--light-grey);
-  position: relative;
-  padding-right: 35px;
-}
+.chapter-list li.read a { color: var(--light-grey); padding-right: 35px; }
 
 .chapter-list li.read::after {
   content: "✓";
@@ -657,34 +1279,18 @@ line-clamp: 2;
   font-size: 1rem;
 }
 
-.chapter-list li {
-  position: relative;
+.chapter-list li { position: relative; }
+
+@media (hover: hover) and (pointer: fine) {
+  .chapter-list li:hover { background: var(--dark-grey); }
 }
-
-
-
 
 /* ===== READER PAGE ===== */
-.reader-container {
-  padding-top: 100px;
-  padding-bottom: 50px;
-  margin: 0;
-  min-height: 100vh;
-  max-width: none;
-  /* agar konten tetap di tengah */
-}
+.reader-container { padding-top: 100px; padding-bottom: 50px; min-height: 100vh; }
 
-.chapter-title {
-  text-align: center;
-  margin-bottom: 30px;
-  margin-top: 10px;
-}
+.chapter-title { text-align: center; margin-bottom: 30px; margin-top: 10px; }
 
-.chapter-title h1 {
-  color: var(--white-seq);
-  font-size: 1.6rem;
-  word-break: break-word;
-}
+.chapter-title h1 { color: var(--white-seq); font-size: 1.6rem; word-break: break-word; }
 
 .chapter-images {
   display: flex;
@@ -725,10 +1331,7 @@ line-clamp: 2;
   border: 1px solid transparent;
 }
 
-.nav-btn:focus {
-  color: #2563eb;
-  transform: translateY(-3px);
-}
+.nav-btn:focus { color: #2563eb; transform: translateY(-3px); }
 
 .nav-icon {
   width: 30px;
@@ -745,7 +1348,6 @@ line-clamp: 2;
   width: 100%;
   height: 4px;
   background: var(--background);
-  /* latar belakang abu-abu gelap */
   z-index: 999;
 }
 
@@ -754,7 +1356,6 @@ line-clamp: 2;
   height: 100%;
   width: 0%;
   background: var(--blue-default);
-  /* warna biru */
   transition: width 0.1s ease;
   /*border-radius: 0 2px 2px 0;*/
 }
@@ -771,37 +1372,23 @@ line-clamp: 2;
   align-items: center;
   justify-content: center;
   color: var(--white-seq);
-  transition:
-    background 0.2s,
-    border-color 0.2s;
+  transition: background 0.2s, border-color 0.2s;
   vertical-align: middle;
 }
 
 /* Saat mode ebook aktif, tombol lebih menonjol */
-.ebook-icon-btn.active {
-  background: #ff64644d;
-  border-color: #ff6b6b;
-}
+.ebook-icon-btn.active { background: #ff64644d; border-color: #ff6b6b; }
 
 /* Sembunyikan ikon yang tidak sesuai */
-.icon-scroll,
-.icon-ebook {
-  display: none;
-}
+.icon-scroll, .icon-ebook { display: none; }
 
 /* Default: tampilkan ikon scroll (karena mode awal scroll) */
-.ebook-icon-btn .icon-scroll {
-  display: block;
-}
+.ebook-icon-btn .icon-scroll { display: block; }
 
 /* Saat mode ebook aktif, sembunyikan ikon scroll & tampilkan ikon ebook */
-.ebook-icon-btn.active .icon-scroll {
-  display: none;
-}
+.ebook-icon-btn.active .icon-scroll { display: none; }
 
-.ebook-icon-btn.active .icon-ebook {
-  display: block;
-}
+.ebook-icon-btn.active .icon-ebook { display: block; }
 
 /* Viewer ebook */
 #ebook-viewer {
@@ -814,177 +1401,309 @@ line-clamp: 2;
   user-select: none;
 }
 
-#ebook-viewer img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
+#ebook-viewer img { width: 100%; height: auto; display: block; }
 
+@media (min-width: 769px) {
+  .latest-manga { background: var(--dark-grey); }
+
+  .latest-manga::after { height: 100%; background: linear-gradient(90deg, var(--latest-fade)); }
+
+  .latest-info {
+    top: 0;
+    right: auto;
+    width: 55%;
+    justify-content: center;
+    gap: 10px;
+    padding: 24px 32px 40px;
+  }
+
+  .latest-info strong { font-size: 1.8rem; }
+
+  .latest-info .latest-synopsis { -webkit-line-clamp: 3; line-clamp: 3; font-size: 0.95rem; }
+
+  .latest-dots { left: 32px; bottom: 20px; }
+
+  .side-menu-toggle { display: none; }
+
+  .side-menu {
+    position: static;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: auto;
+    padding: 0 25px 0 40px;
+    overflow: visible;
+    background: none;
+    border: 0;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    transform: none;
+  }
+
+  .menu-link[aria-current="page"] { background: var(--blue-default); color: var(--white-seq); }
+
+  .menu-link, .genre-dropdown summary { padding: 8px 16px; border: 0; border-radius: 999px; }
+
+  .genre-dropdown { position: relative; border: 0; }
+
+  .genre-dropdown summary { list-style: none; }
+
+  .genre-dropdown summary::-webkit-details-marker { display: none; }
+
+  .genre-dropdown-list {  /* daftar genre melayang di bawah navbar */
+    position: absolute;
+    top: calc(100% + 20px);
+    left: 0;
+    width: 340px;
+    margin-top: 0;
+    padding: 14px;
+    background: var(--background);
+    border: 1px solid var(--medium-blue);
+    border-radius: 8px;
+  }
+
+  .side-menu-search { margin: 0 0 0 auto; width: min(280px, 30vw); }
+}
 
 /* ===== TAMPILAN TABLET / HP LEBAR ===== */
 @media (max-width: 900px) {
-  .logo {
-    font-size: 23px;
-  }
+  .logo { font-size: 23px; }
 
-  
+  .manga-container { gap: 10px; }
 
-  .manga-container {
-    gap: 10px;
-  }
-
-
-  .manga-detail-card {
-    gap: 5px;
-    padding: 30px;
-    padding-top: 15px;
-    margin-top: 20px;
-    grid-template-columns: 200px 1fr;
-    grid-template-rows: max-content max-content max-content max-content auto;
-    grid-template-areas:
-      "cover title"
-      "cover genre"
-      "cover meta"
-      "synopsis synopsis"
-      "chapters chapters";
-  }
+  .continue-reading { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
   /* 1. Judul Manga (Paling Atas) */
-  .manga-title {
-    grid-area: title;
-    padding-bottom: 0px;
-    /* Adjust padding if needed */
-  }
+  .manga-title { margin-top: 15px; }
 
-  .manga-title h1 {
-    font-size: 1.5rem;
-  }
-
-
-  .manga-cover {
-    max-width: 250px;
-    margin-top: 15px;
-  }
+  .manga-cover { max-width: var(--cover-width); margin-top: 15px; }
 
   /* 3. Sinopsis (Di Bawah Cover) */
-  .manga-synopsis {
-    grid-area: synopsis;
-    font-size: 0.9rem;
-    text-align: left;
-    padding: 0 5px;
-    margin-top: 10px;
-    /* Tambahan jarak dari cover */
-
-  }
+  .manga-synopsis { font-size: 0.9rem; }
 
   .manga-chapters {
-    margin-top: 10px;
+    margin-top: 15px;
     /* Tambahan jarak dari sinopsis */
   }
 
-  .manga-chapters h3 {
-    margin-bottom: 10px;
-  }
-
-  .chapter-list li {
-    border-radius: 20px;
-  }
-
-  .chapter-list li a {
-    padding: 10px 16px;
-    font-size: 0.85rem;
-  }
+  .chapter-list li a { padding: 10px 16px; font-size: 0.85rem; }
 }
 
 /* ===== TAMPILAN MOBILE ===== */
 @media (max-width: 768px) {
+  .landing-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "banner" "top" "continue" "popular";
+    margin-left: 15px;
+    margin-right: 15px;
+  }
 
-  
+.latest-banner { height: 300px; }
+
+  /* Popular: kotak yang bisa discroll ke bawah */
+  .popular-arrow { display: none; }
+
+  .popular-list {
+    flex-direction: column;
+    gap: 10px;
+    max-height: 380px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scroll-snap-type: none;
+    scrollbar-width: thin;
+    scrollbar-color: var(--medium-blue) transparent;
+  }
+
+  .popular-list::-webkit-scrollbar { display: block; width: 6px; }
+
+  .popular-manga {
+    --top-cover: 56px;
+    flex: none;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    padding: 0 12px 0 calc(var(--top-cover) + 12px);
+    background: var(--background);
+  }
+
+  .popular-manga img { right: auto; width: var(--top-cover); }
+
+  .popular-manga::after { display: none; }
+
+  .popular-manga div { position: static; padding: 0; }
+
+  .side-menu { display: flex; flex-direction: column; }
+
+  .side-menu-search { order: -1; margin: 0 0 8px; }
+  /* order: -1 = paling atas */
+  .side-menu .genre-dropdown { display: none; }
+
+
+
+  body:has(.bottom-nav) { padding-bottom: 64px; }
+  body:has(.bottom-nav) .side-menu { display: none; }
+
+  .bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1000;
+    display: flex;
+    height: 64px;
+    background: var(--background);
+    border-top: 1px solid var(--medium-blue);
+  }
+
+  .bottom-nav a {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--soft-gray);
+    text-decoration: none;
+  }
+
+  .bottom-nav a[aria-current="page"] { color: var(--blue-default); }
+
 
   .manga-container {
     padding-left: 15px;
     padding-right: 15px;
-    grid-template-columns: repeat(auto-fill,
-        minmax(160px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   }
 
-  .manga-detail-container {
-    padding-top: 95px;
-    padding-bottom: 45px;
+  .manga-item-title { font-size: 0.9rem; }
+
+   .continue-reading {
+    grid-template-columns: minmax(0, 1fr);  /* 1 kolom */
+    grid-auto-rows: max-content;            /* kartu tidak tergencet */
+    align-content: start;
+    gap: 10px;
+    max-height: 420px;                      /* tinggi kotak scroll, ubah di sini */
+    overflow-y: auto;
+    overscroll-behavior: contain;           /* halaman tidak ikut ter-scroll */
+    scrollbar-width: thin;
+    scrollbar-color: var(--medium-blue) transparent;
   }
+
+  .continue-reading h2 {  /* judul tetap di atas saat daftar di-scroll */
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--background);
+  }
+
+  .manga-detail-container { padding-top: 95px; padding-bottom: 45px; }
+
+  .browse-layout { grid-template-columns: minmax(0, 1fr); margin: 100px 15px 0; }
+
+
+
+  
+
+  .filter-toggle {
+    display: block;
+    position: relative;
+    width: 32px;
+    height: 32px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .filter-toggle::before {  /* huruf V */
+    content: "";
+    position: absolute;
+    top: 9px;
+    left: 11px;
+    width: 9px;
+    height: 9px;
+    border-right: 2.5px solid var(--white-default);
+    border-bottom: 2.5px solid var(--white-default);
+    transform: rotate(45deg);
+    transition: transform 0.2s;
+  }
+
+   .browse-filter h2 { 
+    cursor: pointer; }
+
+  .browse-filter:not([data-collapsed]) .filter-toggle::before { top: 14px; transform: rotate(225deg); }
+
+  /* Saat Filters tertutup */
+  .browse-filter[data-collapsed] { padding-bottom: 0; }
+  .browse-filter[data-collapsed]::before,
+  .browse-filter[data-collapsed] > :not(h2) { display: none; }
+  .browse-filter[data-collapsed] h2 {
+    height: 46px;
+    border-bottom: 1px solid var(--medium-blue);
+    border-radius: 8px;
+  }
+
+
+  
+
+  
 
   .manga-detail-card {
+    --cover-width: 120px;  /* ukuran cover mobile, ubah di sini */
+    --label-width: 70px;
+    padding: 15px;
+    padding-top: 8px;
+    column-gap: 10px;
+    grid-template-rows: repeat(4, max-content) 1fr repeat(3, auto);
+    grid-template-areas: "cover title" "cover genre" "cover status" "cover totalch" "cover updated" "synopsis synopsis" "actions actions" "chapters chapters";
+  }
+
+  .manga-detail-genre, .manga-detail-status { font-size: 0.65rem; }
+
+  .manga-detail-ch-count, .manga-detail-updated { font-size: 0.75rem; }
+
+  .manga-detail-ch-count::before, .manga-detail-updated::before { font-size: 0.75rem; }
+
+  .manga-detail-genre::before, .manga-detail-status::after { font-size: 0.83rem; }
+
+  .manga-title h1 { font-size: 1.2rem; }
+
+  .manga-actions a { flex: 1 1 auto; }
+
+  .manga-chapters h3 {
+    padding-left: 10px;
+    padding-top: 10px;
+    padding-bottom: 8px;
+    font-size: 0.95rem;
+  }
+
+  .chapter-sort {
     gap: 5px;
-    padding: 20px;
-    padding-top: 5px;
-    grid-template-columns: 120px 1fr;
+    padding-bottom: 10px;
+    padding-top: 10px;
+    padding-right: 10px;
+    flex-wrap: nowrap;
   }
 
-  .manga-item-title {
-    font-size: 0.9rem;
+  .chapter-sort button {
+    min-width: 35px;
+    min-height: 35px;
+    padding: 5px 10px;
+    white-space: nowrap;
   }
 
-  .manga-detail-status {
-    font-size: 0.65rem;
-  }
+  .chapter-title h1 { font-size: 1.2rem; }
 
-  .manga-detail-status::before {
-    content: "";
-    display: block;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background-color: currentColor;
-    box-shadow: 0 0 7px currentColor;
-  }
-
-  .manga-detail-genre {
-    font-size: 0.65rem;
-  }
-
-  .manga-title h1 {
-    font-size: 1.2rem;
-  }
-
-  .manga-detail-ch-count {
-    font-size: 0.75rem;
-  }
-
-  .chapter-title h1 {
-    font-size: 1.2rem;
-  }
-
-  .reader-container {
-    padding-top: 90px;
-    padding-bottom: 40;
-  }
-
+  .reader-container { padding-top: 90px; padding-bottom: 40px; }
 }
 
 /* ===== TAMPILAN HP KECIL ===== */
 @media (max-width: 480px) {
-  
-  .manga-container {
-    grid-template-columns: repeat(auto-fill,
-        minmax(130px));
-  }
+  .manga-container { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
 
+  .nav-btn { width: 30px; height: 30px; }
 
-
-  .manga-cover {
-    max-width: 220px;
-  }
-
-
-
-  .nav-btn {
-    width: 30px;
-    height: 30px;
-  }
-
-  .nav-icon {
-    width: 25px;
-    height: 25px;
-  }
-
+  .nav-icon { width: 25px; height: 25px; }
 }
