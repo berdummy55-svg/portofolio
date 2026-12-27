@@ -64,8 +64,15 @@ if (!readChapters.includes(chapterNum)) {
   console.log(`💾 Chapter ${chapterNum} disimpan sebagai sudah dibaca`);
 }
 
+// Simpan "terakhir dibaca" untuk panel Continue Where You Left Off di landing page
+const lastRead = JSON.parse(localStorage.getItem("continueReading") || "{}");
+lastRead[mangaId] = { chapter: chapterNum, time: Date.now() };
+localStorage.setItem("continueReading", JSON.stringify(lastRead));
+
 // Ubah teks logo di navbar menjadi judul chapter
 const logoElement = document.querySelector('.logo');
+
+
 
       
       // Generate gambar chapter (dinamis)
@@ -292,15 +299,10 @@ function exitEbookMode() {
     updatePageIndicator(currentEbookPage + 1);
   }
 
-  // Kembalikan posisi scroll ke halaman yang sesuai
-  const allImages = imagesContainer.querySelectorAll('img');
-  if (allImages.length > currentEbookPage) {
-    const targetImg = allImages[currentEbookPage];
-    if (currentEbookPage > 0) {
-      // Halaman pertama 
-      targetImg.scrollIntoView({ behavior: 'instant', block: 'center'});
-    } 
-  }
+    // Kembalikan posisi scroll ke halaman yang sesuai (termasuk halaman 1)
+  const targetImg = imagesContainer.querySelectorAll('img')[currentEbookPage];
+  if (currentEbookPage === 0) window.scrollTo({ top: 0, behavior: 'instant' });
+  else if (targetImg) targetImg.scrollIntoView({ behavior: 'instant', block: 'center' });
   // Update progress bar
   updateReadingProgress();
 }
